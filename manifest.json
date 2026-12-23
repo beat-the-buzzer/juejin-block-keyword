@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "掘金屏蔽关键字",
+  "version": "1.0.0",
+  "description": "在 /pins/ 页面屏蔽含指定关键字的 li（支持动态加载）",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "掘金屏蔽关键字"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://juejin.cn/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://juejin.cn/*"]
+}
